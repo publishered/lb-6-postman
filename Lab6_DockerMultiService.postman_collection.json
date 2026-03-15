@@ -1,0 +1,247 @@
+{
+	"info": {
+		"_postman_id": "lab6-docker-multi-service",
+		"name": "Lab6 - Docker Multi Service",
+		"description": "Колекція запитів для тестування трьох Docker-сервісів (C#, Java, Python). Кожен сервіс реалізує сортування (Bubble Sort, Heap Sort, Quick Sort) та хешування (SHA-256, SHA3-256, SHA-1).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": ".NET Service (port 16080)",
+			"item": [
+				{
+					"name": "Sorting",
+					"item": [
+						{
+							"name": "Bubble Sort - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/bubbleSort", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["bubbleSort"] }
+							}
+						},
+						{
+							"name": "Heap Sort - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/heapSort", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["heapSort"] }
+							}
+						},
+						{
+							"name": "Quick Sort - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/quickSort", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["quickSort"] }
+							}
+						}
+					]
+				},
+				{
+					"name": "Hashing",
+					"item": [
+						{
+							"name": "SHA-256 - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/sha-256", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["sha-256"] }
+							}
+						},
+						{
+							"name": "SHA3-256 - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/sha3-256", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["sha3-256"] }
+							}
+						},
+						{
+							"name": "SHA-1 - .NET",
+							"request": {
+								"method": "POST",
+								"header": [
+									{ "key": "Content-Type", "value": "application/json" }
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}"
+								},
+								"url": { "raw": "http://localhost:16080/sha-1", "protocol": "http", "host": ["localhost"], "port": "16080", "path": ["sha-1"] }
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Java Service (port 16060)",
+			"item": [
+				{
+					"name": "Sorting",
+					"item": [
+						{
+							"name": "Bubble Sort - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16060/bubbleSort", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["bubbleSort"] }
+							}
+						},
+						{
+							"name": "Heap Sort - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16060/heapSort", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["heapSort"] }
+							}
+						},
+						{
+							"name": "Quick Sort - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16060/quickSort", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["quickSort"] }
+							}
+						}
+					]
+				},
+				{
+					"name": "Hashing",
+					"item": [
+						{
+							"name": "SHA-256 - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16060/sha-256", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["sha-256"] }
+							}
+						},
+						{
+							"name": "SHA3-256 - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16060/sha3-256", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["sha3-256"] }
+							}
+						},
+						{
+							"name": "SHA-1 - Java",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16060/sha-1", "protocol": "http", "host": ["localhost"], "port": "16060", "path": ["sha-1"] }
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Python Service (port 16050)",
+			"item": [
+				{
+					"name": "Sorting",
+					"item": [
+						{
+							"name": "Bubble Sort - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16050/bubbleSort", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["bubbleSort"] }
+							}
+						},
+						{
+							"name": "Heap Sort - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16050/heapSort", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["heapSort"] }
+							}
+						},
+						{
+							"name": "Quick Sort - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [64, 34, 25, 12, 22, 11, 90, 78, 55, 43, 99, 2, 67, 31, 88, 15, 73, 47, 60, 8, 51, 36, 95, 19, 82, 5, 71, 40, 58, 27, 93, 14, 76, 49, 62, 3, 85, 38, 57, 21, 97, 10, 69, 44, 80, 7, 53, 32, 91, 16, 74, 46, 63, 1, 87, 39, 56, 24, 96, 13, 77, 48, 61, 6, 84, 37, 59, 20, 98, 9, 68, 42, 81, 4, 52, 33, 92, 17, 75, 45, 65, 28, 86, 35, 54, 23, 94, 18, 79, 50, 66, 29, 83, 41, 70, 26, 89, 30, 72, 100, 145, 123, 167, 112, 189, 134, 156, 178, 101, 190, 155, 143, 199, 102, 161, 131, 188, 115, 173, 147, 160, 108, 151, 136, 195, 119, 182, 105, 171, 140, 158, 127, 193, 114, 176, 149, 162, 103, 185, 138, 157, 121, 197, 110, 169, 144, 180, 107, 153, 132, 191, 116, 174, 146, 163, 111, 187, 139, 156, 124, 196, 113, 177, 148, 164, 106, 184, 137, 159, 120, 198, 109, 168, 142, 181, 104, 152, 133, 192, 117, 175, 150, 165, 128, 186, 135, 154, 122, 194, 118, 179, 141, 166, 129, 183, 130, 170, 125, 188, 126, 153, 172, 148, 161, 139, 190, 115, 180, 144, 169, 102, 195, 133, 157, 121, 186, 108, 176, 149, 163, 112, 191, 136, 155, 124, 197, 111, 178, 145, 167, 106, 193, 131, 158, 119, 184, 140, 174, 147, 160]\n}" },
+								"url": { "raw": "http://localhost:16050/quickSort", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["quickSort"] }
+							}
+						}
+					]
+				},
+				{
+					"name": "Hashing",
+					"item": [
+						{
+							"name": "SHA-256 - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16050/sha-256", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["sha-256"] }
+							}
+						},
+						{
+							"name": "SHA3-256 - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16050/sha3-256", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["sha3-256"] }
+							}
+						},
+						{
+							"name": "SHA-1 - Python",
+							"request": {
+								"method": "POST",
+								"header": [{ "key": "Content-Type", "value": "application/json" }],
+								"body": { "mode": "raw", "raw": "{\n    \"array\": [\"hello\", \"world\", \"docker\", \"compose\", \"dotnet\", \"java\", \"python\", \"flask\", \"spring\", \"aspnet\", \"sorting\", \"hashing\", \"bubble\", \"heap\", \"quick\", \"sha256\", \"sha3\", \"sha1\", \"container\", \"image\", \"volume\", \"network\", \"bridge\", \"port\", \"expose\", \"entrypoint\", \"workdir\", \"copy\", \"run\", \"from\", \"build\", \"publish\", \"restore\", \"maven\", \"gradle\", \"pip\", \"requirements\", \"flask_app\", \"controller\", \"service\", \"model\", \"request\", \"response\", \"json\", \"api\", \"rest\", \"post\", \"get\", \"http\", \"localhost\", \"algorithm\", \"performance\", \"benchmark\", \"nanosecond\", \"stopwatch\", \"timer\", \"elapsed\", \"frequency\", \"crypto\", \"digest\", \"bouncy\", \"castle\", \"temurin\", \"eclipse\", \"openjdk\", \"slim\", \"buster\", \"debian\", \"ubuntu\", \"linux\", \"windows\", \"macos\", \"platform\", \"architecture\", \"arm64\", \"amd64\", \"x86\", \"memory\", \"cpu\", \"thread\", \"process\", \"runtime\", \"sdk\", \"framework\", \"library\", \"package\", \"dependency\", \"module\", \"component\", \"interface\", \"abstract\", \"class\", \"method\", \"function\", \"variable\", \"constant\", \"array\", \"list\", \"map\", \"set\", \"queue\"]\n}" },
+								"url": { "raw": "http://localhost:16050/sha-1", "protocol": "http", "host": ["localhost"], "port": "16050", "path": ["sha-1"] }
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
